@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1a14">
+<title>إيطالي مع درش</title>
+<style>
+:root{--bg:#0f1a14;--card:#17271e;--card2:#1e3328;--ac:#2fd28a;--ac2:#ffcf5c;--tx:#eef6f0;--mu:#9bb5a5;--red:#ff6b6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:84px}
+header{padding:18px 18px 8px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:22px;margin:0}h1 span{color:var(--ac)}
+.xp{background:var(--card);padding:6px 12px;border-radius:99px;font-size:14px;color:var(--ac2)}
+main{padding:8px 16px;max-width:760px;margin:auto}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.btn{background:var(--ac);color:#062014;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.s{background:var(--card2);color:var(--tx)}.btn.r{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a120d;display:flex;border-top:1px solid #223a2b;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:12px 4px;font-size:13px;cursor:pointer}
+nav button b{display:block;font-size:20px}nav button.on{color:var(--ac)}
+.lv{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.lv button{flex:0 0 auto;background:var(--card);color:var(--tx);border:2px solid transparent;border-radius:12px;padding:10px 16px;font-size:16px;font-weight:700}
+.lv button.on{border-color:var(--ac)}.lv button.lock{opacity:.45}
+.it{direction:ltr;font-size:24px;font-weight:700;text-align:left}
+.ar{font-size:18px;color:var(--ac2);margin-top:4px}
+.ph{direction:ltr;color:var(--mu);font-size:14px;text-align:left}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #223a2b;padding:12px 0}
+.item:last-child{border:0}
+.opt{display:block;width:100%;text-align:right;background:var(--card2);color:var(--tx);border:2px solid transparent;border-radius:12px;padding:14px;font-size:17px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--ac);background:#1d4a34}.opt.no{border-color:var(--red);background:#4a1f1f}
+.opt.it2{direction:ltr;text-align:left}
+.bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:260px}
+.m{padding:12px 14px;border-radius:16px;max-width:92%;line-height:1.7;white-space:pre-wrap}
+.m.u{background:var(--ac);color:#062014;align-self:flex-start}.m.a{background:var(--card2);align-self:flex-end}
+.m .i{direction:ltr;unicode-bidi:plaintext}
+input,textarea,select{width:100%;background:var(--card2);border:1px solid #2c4a39;color:var(--tx);border-radius:12px;padding:12px;font-size:16px;font-family:inherit}
+.score{font-size:42px;font-weight:800}.hint{color:var(--mu);font-size:14px;line-height:1.7}
+.w{display:inline-block;direction:ltr;margin:2px 4px;padding:2px 8px;border-radius:8px;font-size:20px}.w.g{background:#1d4a34}.w.b{background:#4a1f1f}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:var(--card2);padding:4px 10px;border-radius:99px;font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header><h1>إيطالي مع <span>درش</span> 🇮🇹</h1><div class="xp" id="xp">⭐ 0</div></header><div class="hint" style="padding:0 18px">المحتوى مكتوب بمساعدة الذكاء الاصطناعي، راجعه مع مصدر موثوق.</div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+// ---------- store ----------
+const S=JSON.parse(localStorage.getItem('it_s')||'{}');
+S.xp??=0;S.done??={};S.key??='';S.model??='gemini-2.5-flash';S.prov??='gemini';S.gkey??='';S.gmodel??='llama-3.3-70b-versatile';S.chat??=[];S.level??='A0';
+const save=()=>localStorage.setItem('it_s',JSON.stringify(S));
+// ---------- content (A0 starter; each item: it, ar (مصري), ph) ----------
+const LV={
+A0:{name:'A0 · من الصفر',units:[
+{id:'a0-1',t:'الحروف والأصوات',d:'الإيطالي بيتقرا زي ما بيتكتب. دي أهم الأصوات المختلفة عن العربي.',items:[
+['Ciao','أهلاً / سلام (للتحية والوداع)','تشاو'],
+['Casa','بيت','كازا'],
+['Cena','عشا','تشينا (ce = تشي)'],
+['Chiave','مفتاح','كيافي (chi = كي)'],
+['Gelato','آيس كريم','جيلاتو (ge = جي)'],
+['Gatto','قطة','جاتّو (ga = جا)'],
+['Pizza','بيتزا','بيتسا (zz = تس)'],
+['Gnocchi','نيوكي (أكلة)','نيوكي (gn = ني)'],
+['Sciarpa','شال','شارفا (sci = شي)'],
+['Famiglia','عيلة','فاميلْيا (gli = لْي)']]},
+{id:'a0-2',t:'التحيات الأساسية',d:'أول جمل هتحتاجها في أي مكان.',items:[
+['Buongiorno','صباح الخير / نهارك سعيد','بوون جورنو'],
+['Buonasera','مساء الخير','بوونا سيرا'],
+['Buonanotte','تصبح على خير','بوونا نوتّي'],
+['Arrivederci','مع السلامة','أرّيفيديرتشي'],
+['Come stai?','عامل إيه؟ (لصاحبك)','كومي ستاي'],
+['Sto bene, grazie','أنا كويس، شكراً','ستو بيني، جراتسيي'],
+['Come ti chiami?','اسمك إيه؟','كومي تي كيامي'],
+['Mi chiamo Mostafa','اسمي مصطفى','مي كيامو مصطفى'],
+['Piacere','اتشرفت','بياتشيري'],
+['Di dove sei?','إنت منين؟','دي دوفي سيي'],
+['Sono egiziano','أنا مصري','سونو إيجيتسيانو']]},
+{id:'a0-3',t:'الأرقام 0-10',d:'ابدأ بيها وبعدين هنكمل لحد المية.',items:[
+['zero','صفر','دزيرو'],['uno','واحد','أونو'],['due','اتنين','دووي'],['tre','تلاتة','تريه'],['quattro','أربعة','كواتّرو'],['cinque','خمسة','تشينكوي'],['sei','ستة','سيي'],['sette','سبعة','ست·تي'],['otto','تمانية','أوتّو'],['nove','تسعة','نوفي'],['dieci','عشرة','دييتشي']]},
+{id:'a0-4',t:'كلمات النجاة',d:'جمل تنقذك لما متفهمش.',items:[
+['Non capisco','أنا مش فاهم','نون كابيسكو'],
+['Puoi ripetere?','ممكن تعيد؟','بووي ريبيتيري'],
+['Più piano, per favore','أبطأ من فضلك','بيو بيانو، بير فافوري'],
+['Come si dice… in italiano?','إزاي نقول… بالإيطالي؟','كومي سي ديتشي'],
+['Parlo un po\' di italiano','بتكلم إيطالي شوية','بارلو أون بو دي إيتاليانو'],
+['Scusa / Scusi','معلش / لو سمحت','سكوزا / سكوزي'],
+['Grazie mille','ألف شكراً','جراتسيي ميلّي'],
+['Prego','العفو / اتفضل','بريجو'],
+['Per favore','من فضلك','بير فافوري'],
+['Dov\'è il bagno?','فين الحمام؟','دوفي إيل بانيو']]}]},
+A1:{name:'A1',units:[
+{id:'a1-1',t:'أنا وإنت: essere و avere',d:'أهم فعلين: يكون (essere) ويملك (avere).',items:[
+['Io sono studente','أنا طالب','إيو سونو ستودينتي'],
+['Tu sei di Fayoum','إنت من الفيوم','تو سيي دي فيّوم'],
+['Lui è dentista','هو دكتور أسنان','لويي إي دينتيستا'],
+['Noi siamo amici','إحنا أصحاب','نوي سيامو أميتشي'],
+['Io ho un fratello','عندي أخ','إيو أو أون فراتيلّو'],
+['Hai fame?','إنت جعان؟','آي فامي'],
+['Ho sete','أنا عطشان','أو سيتي'],
+['Hanno una casa grande','عندهم بيت كبير','أنّو أونا كازا جراندي'],
+['Non sono stanco','أنا مش تعبان','نون سونو ستانكو']]},
+{id:'a1-2',t:'الأكل والشرب',d:'اطلب أكلك وانت مرتاح.',items:[
+['Vorrei un caffè','عايز قهوة لو سمحت','فورّيي أون كافّي'],
+['Un bicchiere d\'acqua','كوباية مية','أون بيكيّيري داكوا'],
+['Il conto, per favore','الحساب لو سمحت','إيل كونتو، بير فافوري'],
+['Sono vegetariano','أنا نباتي','سونو فيجيتاريانو'],
+['Cosa consigli?','إيه اللي تنصح بيه؟','كوزا كونسيلي'],
+['Mi piace il pollo','بحب الفراخ','مي بياتشي إيل بولّو'],
+['Non mangio maiale','أنا مش باكل لحم خنزير','نون مانجو مايالي'],
+['È molto buono','حلو أوي','إي مولتو بوونو'],
+['Un tavolo per due','ترابيزة لاتنين','أون تافولو بير دووي']]},
+{id:'a1-3',t:'الأيام والوقت',d:'الأيام والساعة.',items:[
+['Che ore sono?','الساعة كام؟','كي أوري سونو'],
+['Sono le tre','الساعة تلاتة','سونو لي تريه'],
+['lunedì','الإثنين','لونيدي'],['martedì','التلات','مارتيدي'],['mercoledì','الأربع','ميركوليدي'],['giovedì','الخميس','جوفيدي'],['venerdì','الجمعة','فينيردي'],['sabato','السبت','سابّاتو'],['domenica','الأحد','دومينيكا'],
+['Oggi è venerdì','النهارده الجمعة','أوجّي إي فينيردي'],['Domani ho lezione','بكره عندي محاضرة','دومانيي أو ليتسيوني']]},
+{id:'a1-4',t:'الأماكن والاتجاهات',d:'اسأل وإنت تايه.',items:[
+['Dov\'è la stazione?','فين المحطة؟','دوفي لا ستاتسيوني'],
+['Vai dritto','امشي على طول','فاي دريتّو'],
+['Gira a destra','لف يمين','جيرا أ ديسترا'],
+['Gira a sinistra','لف شمال','جيرا أ سينيسترا'],
+['È vicino','قريب','إي فيتشينو'],['È lontano','بعيد','إي لونتانو'],
+['Quanto costa?','بكام؟','كوانتو كوستا'],
+['Un biglietto per Roma','تذكرة لروما','أون بيليتّو بير روما'],
+['Dove si trova l\'ospedale?','فين المستشفى؟','دوفي سي تروفا لوسبيدالي']]},
+{id:'a1-5',t:'الفعل المضارع -are -ere -ire',d:'تصريف الأفعال العادية.',items:[
+['Parlo italiano','بتكلم إيطالي','بارلو إيتاليانو'],
+['Studi medicina?','بتدرس طب؟','ستودي ميديتشينا'],
+['Lei mangia la pasta','هي بتاكل مكرونة','لي مانجا لا باستا'],
+['Noi beviamo il tè','إحنا بنشرب شاي','نوي بيفيامو إيل تيه'],
+['Voi dormite tardi','انتو بتناموا متأخر','فوي دورميتي تاردي'],
+['Loro capiscono tutto','هم فاهمين كل حاجة','لورو كابيسكونو توتّو'],
+['Io finisco alle cinque','أنا بخلّص الساعة خمسة','إيو فينيسكو أللي تشينكوي']]}]},
+A2:{name:'A2',units:[
+{id:'a2-1',t:'الماضي: passato prossimo',d:'ha/è + اسم المفعول. للكلام عن اللي حصل.',items:[
+['Ieri ho studiato tre ore','إمبارح ذاكرت تلات ساعات','إيري أو ستوديّاتو تريه أوري'],
+['Sono andato all\'università','رحت الجامعة','سونو أندّاتو ألّونيفيرسيتا'],
+['Hai mangiato?','أكلت؟','آي مانجّاتو'],
+['Abbiamo visto un film','شفنا فيلم','أبياموفيستو أون فيلم'],
+['Non ho capito','أنا مافهمتش','نون أو كابيتو'],
+['Mi sono svegliato presto','صحيت بدري','مي سونو زفيلياتو بريستو'],
+['Cosa hai fatto ieri?','عملت إيه إمبارح؟','كوزا آي فاتّو إيري']]},
+{id:'a2-2',t:'الصحة وعند الدكتور',d:'مفيدة ليك كطالب طب أسنان.',items:[
+['Mi fa male il dente','سناني بتوجعني','مي فا مالي إيل دينتي'],
+['Ho la febbre','عندي سخونية','أو لا فيبرِي'],
+['Ho bisogno di un medico','محتاج دكتور','أو بيزونيو دي أون ميديكو'],
+['Da quanto tempo ha questo dolore?','بقاله قد إيه الألم ده؟','دا كوانتو تيمبو أ كويستو دولوري'],
+['Apra la bocca, per favore','افتح بقك لو سمحت','أبرا لا بوكّا'],
+['Prenda questa medicina due volte al giorno','خد الدوا ده مرتين في اليوم','بريندا كويستا ميديتشينا'],
+['Sono allergico alla penicillina','عندي حساسية من البنسلين','سونو أليرجيكو']]},
+{id:'a2-3',t:'الأفعال الناقصة: voglio, posso, devo',d:'عايز، أقدر، لازم.',items:[
+['Voglio imparare l\'italiano','عايز أتعلم إيطالي','فولّيو إمباراري ليتاليانو'],
+['Posso entrare?','أقدر أدخل؟','بوسّو إنتراري'],
+['Devo studiare di più','لازم أذاكر أكتر','ديفو ستوديّاري دي بيو'],
+['Puoi aiutarmi?','تقدر تساعدني؟','بووي أيوتارمي'],
+['Non posso venire stasera','مش هقدر آجي الليلة','نون بوسّو فينيري ستاسيرا'],
+['Vorrei prenotare un tavolo','عايز أحجز ترابيزة','فورّيي بريونوتاري']]},
+{id:'a2-4',t:'المستقبل والخطط',d:'andare a + فعل، والمستقبل البسيط.',items:[
+['Domani vado in palestra','بكره هروح الجيم','دومانيي فادو إن باليسترا'],
+['Vado a studiare','رايح أذاكر','فادو أ ستوديّاري'],
+['L\'anno prossimo andrò in Italia','السنة الجاية هسافر إيطاليا','لانّو بروسيمو أندرو'],
+['Tra due anni parlerò bene','بعد سنتين هتكلم كويس','ترا دووي أنّي بارلرو'],
+['Cosa farai domani?','هتعمل إيه بكره؟','كوزا فارّاي دومانيي']]}]},
+B1:{name:'B1',units:[]},B2:{name:'B2',units:[]},C1:{name:'C1',units:[]},C2:{name:'C2',units:[]}};
+// ---------- speech ----------
+let itVoice=null;
+function loadVoices(){const v=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith('it'));itVoice=v.find(x=>/premium|enhanced|google/i.test(x.name))||v[0]||null}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function say(t,rate=.9,lang='it-IT'){if(!('speechSynthesis'in window))return alert('المتصفح مش بيدعم الصوت');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;if(lang==='it-IT'&&itVoice)u.voice=itVoice;u.rate=rate;speechSynthesis.speak(u)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(lang,cb,err){if(!SR){err&&err('المتصفح ده مش بيدعم التعرف على الصوت. جرّب Chrome على أندرويد أو Safari.');return}
+const r=new SR();r.lang=lang;r.interimResults=false;r.maxAlternatives=1;r.onresult=e=>cb(e.results[0][0].transcript);r.onerror=e=>err&&err('مشكلة في المايك: '+e.error);r.start();return r}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s']/g,' ').split(/\s+/).filter(Boolean);
+function cmp(target,heard){const t=norm(target),h=norm(heard);const hs=new Set(h);let ok=0;const res=t.map(w=>{const g=hs.has(w);if(g)ok++;return[w,g]});return{score:t.length?Math.round(100*ok/t.length):0,res}}
+const add=n=>{S.xp+=n;save();document.getElementById('xp').textContent='⭐ '+S.xp};
+// ---------- UI ----------
+let tab='learn',unit=null,qz=null,shIdx=0,rec=null;
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nav(){const t=[['learn','📚','دروس'],['shadow','🎧','شادوينج'],['tutor','🧑‍🏫','المدرس'],['me','📈','تقدمي']];
+$('#nav').innerHTML=t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('')}
+function go(t){tab=t;unit=null;qz=null;render()}
+function render(){nav();$('#xp').textContent='⭐ '+S.xp;({learn:rLearn,shadow:rShadow,tutor:rTutor,me:rMe})[tab]()}
+function rLearn(){
+if(qz)return rQuiz();
+if(unit){const u=allUnits().find(x=>x.id===unit);
+app.innerHTML=`<button class="btn s" onclick="unit=null;render()">→ رجوع</button><div class="card"><h2 style="margin:0">${u.t}</h2><div class="hint">${u.d}</div></div><div class="card">${u.items.map((x,i)=>`<div class="item"><div><div class="it">${esc(x[0])}</div><div class="ar">${x[1]}</div><div class="ph">${x[2]}</div></div><div class="row" style="margin:0"><button class="btn" onclick="say(U[${i}][0])">🔊</button><button class="btn s" onclick="say(U[${i}][0],.55)">🐢</button></div></div>`).join('')}</div><button class="btn" style="width:100%" onclick="startQuiz('${u.id}')">ابدأ الاختبار ✅</button>`;window.U=u.items;return}
+app.innerHTML=`<div class="lv">${Object.keys(LV).map(k=>`<button class="${S.level===k?'on':''} ${LV[k].units.length?'':'lock'}" onclick="S.level='${k}';save();render()">${k}</button>`).join('')}</div>`+
+(LV[S.level].units.length?LV[S.level].units.map(u=>{const d=S.done[u.id];return `<div class="card" onclick="unit='${u.id}';render()" style="cursor:pointer"><b>${u.t}</b> ${d?'✅ '+d+'%':''}<div class="hint">${u.d}</div><div class="hint">${u.items.length} عنصر</div></div>`}).join(''):`<div class="card"><b>مستوى ${S.level}</b><div class="hint">لسه متبنيش. ابدأ من A0، ولو عايز تتقدم دلوقتي كلّم المدرس الذكي واطلب منه درس في المستوى ده.</div></div>`)}
+function allUnits(){return Object.values(LV).flatMap(l=>l.units)}
+function startQuiz(id){const u=allUnits().find(x=>x.id===id);const qs=[...u.items].sort(()=>Math.random()-.5).slice(0,8).map((x,i)=>{const mode=i%2;const pool=u.items.filter(y=>y!==x).sort(()=>Math.random()-.5).slice(0,3);const opts=[x,...pool].sort(()=>Math.random()-.5);return{x,mode,opts}});qz={id,qs,i:0,ok:0,ans:null};render()}
+function rQuiz(){const q=qz.qs[qz.i];if(!q){const p=Math.round(100*qz.ok/qz.qs.length);S.done[qz.id]=Math.max(S.done[qz.id]||0,p);add(qz.ok*5);const id=qz.id;qz=null;app.innerHTML=`<div class="card" style="text-align:center"><div class="score">${p}%</div><div>${p>=80?'عاش يا معلم! 🔥':'كمّل، التكرار هو السر 💪'}</div><div class="row" style="justify-content:center"><button class="btn" onclick="startQuiz('${id}')">من الأول</button><button class="btn s" onclick="go('learn')">الدروس</button></div></div>`;return}
+const prompt=q.mode?`<div class="it" style="text-align:center">${esc(q.x[0])}</div><div class="row" style="justify-content:center"><button class="btn" onclick="say('${q.x[0].replace(/'/g,"\\'")}')">🔊</button></div><div class="hint" style="text-align:center">معناها إيه؟</div>`:`<div style="text-align:center;font-size:22px">${q.x[1]}</div><div class="hint" style="text-align:center">إزاي تقولها بالإيطالي؟</div>`;
+app.innerHTML=`<div class="bar"><i style="width:${100*qz.i/qz.qs.length}%"></i></div><div class="card">${prompt}${q.opts.map((o,j)=>`<button class="opt ${q.mode?'':'it2'}" onclick="ans(${j})">${esc(q.mode?o[1]:o[0])}</button>`).join('')}</div>`}
+function ans(j){if(qz.ans!==null)return;const q=qz.qs[qz.i];qz.ans=j;const right=q.opts[j]===q.x;if(right)qz.ok++;const bs=document.querySelectorAll('.opt');bs.forEach((b,k)=>{if(q.opts[k]===q.x)b.classList.add('ok');else if(k===j)b.classList.add('no')});if(!q.mode||true)say(q.x[0]);setTimeout(()=>{qz.i++;qz.ans=null;rQuiz()},1300)}
+// shadowing
+function rShadow(){const all=allUnits().flatMap(u=>u.items).filter(x=>x[0].length>6||true);if(shIdx>=all.length)shIdx=0;const x=all[shIdx];window.SH=x;
+app.innerHTML=`<div class="card"><div class="hint">الشادوينج: 1) اسمع 2) اتكلم فوق الصوت 3) سجّل نفسك 4) قارن.</div></div><div class="card"><div class="it" id="shT">${esc(x[0])}</div><div class="ar">${x[1]}</div><div class="ph">${x[2]}</div>
+<div class="row"><button class="btn" onclick="say(SH[0])">🔊 اسمع</button><button class="btn s" onclick="say(SH[0],.55)">🐢 بطيء</button></div>
+<div class="row"><button class="btn r" id="recB" onclick="recToggle()">⏺ سجّل صوتك</button><button class="btn s" id="spkB" onclick="speakCheck()">🎤 قيّم نطقي</button></div>
+<audio id="pb" controls style="width:100%;margin-top:12px;display:none"></audio><div id="sc" style="margin-top:12px"></div></div>
+<div class="row"><button class="btn s" onclick="shIdx=(shIdx-1+${all.length})%${all.length};render()">السابق</button><button class="btn" onclick="shIdx=(shIdx+1)%${all.length};render()" style="flex:1">التالي ←</button></div>`}
+async function recToggle(){const b=$('#recB');if(rec&&rec.state==='recording'){rec.stop();return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('#pb');a.src=URL.createObjectURL(new Blob(ch,{type:rec.mimeType}));a.style.display='block';b.textContent='⏺ سجّل تاني';add(1)};rec.start();b.textContent='⏹ وقّف'}catch(e){alert('المايك مش شغال. اسمح للموقع باستخدام المايك. ('+e.message+')')}}
+function speakCheck(){const sc=$('#sc');sc.innerHTML='<div class="hint">بسمعك… اتكلم بالإيطالي</div>';
+listen('it-IT',t=>{const r=cmp(SH[0],t);add(Math.round(r.score/10));sc.innerHTML=`<div class="score" style="color:${r.score>=70?'var(--ac)':'var(--ac2)'}">${r.score}%</div><div>${r.res.map(w=>`<span class="w ${w[1]?'g':'b'}">${esc(w[0])}</span>`).join('')}</div><div class="hint" style="direction:ltr;text-align:left">سمعتك: ${esc(t)}</div>`},m=>sc.innerHTML=`<div class="hint" style="color:var(--red)">${m}</div>`)}
+// tutor
+const SYS=lvl=>`You are "Prof. Darsh", a warm, patient private Italian teacher for an Egyptian Arabic speaker (student: Mostafa, a dentistry student, learning Italian from zero toward C2). The student's current level: ${lvl}.
+Rules: Understand the student's Egyptian Arabic and Italian (and mixed). Explain in simple Egyptian Arabic (عامية مصرية), and give all Italian examples in Italian with Arabic-letter pronunciation hints in brackets when level is A0-A1. At A2+ use more Italian and less Arabic. Correct mistakes gently: show the wrong sentence, the corrected one, and a one-line reason. Keep replies short (max ~8 lines), end with one small practice question or exercise. Use the word "Italian" text only as Italian sentences, wrap each Italian sentence on its own line. Never invent grammar rules; if unsure say so. Offer shadowing sentences when asked. Be encouraging, never condescending.`;
+function rTutor(){const ok=S.prov==='gemini'?S.key:S.gkey;
+app.innerHTML=(ok?'':`<div class="card"><b>فعّل المدرس الذكي (مجاني 100%، من غير كارت)</b>
+<div class="hint"><b>الطريقة الأساسية: Gemini</b><br>1) افتح <a style="color:var(--ac)" href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> وسجّل بحساب جوجل بتاعك.<br>2) دوس <b>Create API key</b> واختار أي مشروع.<br>3) انسخ المفتاح (بيبدأ بـ AIza) والصقه تحت واضغط حفظ.<br>المفتاح بيتحفظ على موبايلك بس ومش بيتبعت لأي حد غير جوجل.</div>
+<input id="k" placeholder="AIza…" style="direction:ltr;margin-top:8px"><div class="row"><button class="btn" onclick="S.key=$('#k').value.trim();S.prov='gemini';save();render()">حفظ</button></div>
+<div class="hint" style="margin-top:10px">لو الحصة المجانية خلصت النهارده: افتح الإعدادات تحت وضيف مفتاح <b>Groq</b> (console.groq.com/keys، مجاني من غير كارت) وغيّر المزوّد.</div></div>`)+
+`<div class="card"><div class="msgs" id="msgs">${S.chat.length?'':'<div class="m a">أهلاً يا مصطفى! أنا مدرسك الخاص. اسألني بالمصري أو بالإيطالي، أو اكتب «علّمني» وهبدأ معاك.</div>'}${S.chat.map(m=>bub(m)).join('')}</div>
+<div class="row" style="margin-top:12px"><textarea id="q" rows="2" placeholder="اكتب بالمصري أو الإيطالي…"></textarea></div>
+<div class="row"><button class="btn" id="sendB" onclick="send()">إرسال</button><button class="btn s" onclick="micAr()">🎤 مصري</button><button class="btn s" onclick="micIt()">🎤 Italiano</button><button class="btn s" onclick="S.chat=[];save();render()">مسح</button></div></div>
+<details class="card"><summary>إعدادات المدرس والمزوّد الاحتياطي</summary>
+<div class="hint">المزوّد الحالي</div><select id="pv" onchange="S.prov=this.value;save();render()"><option value="gemini" ${S.prov==='gemini'?'selected':''}>Gemini (أساسي)</option><option value="groq" ${S.prov==='groq'?'selected':''}>Groq (احتياطي)</option></select>
+<div class="hint">مفتاح Gemini</div><input id="k2" type="password" value="${esc(S.key)}" style="direction:ltr"><div class="hint">موديل Gemini</div><input id="mo" value="${esc(S.model)}" style="direction:ltr">
+<div class="hint">مفتاح Groq</div><input id="g2" type="password" value="${esc(S.gkey)}" style="direction:ltr"><div class="hint">موديل Groq</div><input id="gm" value="${esc(S.gmodel)}" style="direction:ltr">
+<div class="row"><button class="btn" onclick="S.key=$('#k2').value.trim();S.model=$('#mo').value.trim();S.gkey=$('#g2').value.trim();S.gmodel=$('#gm').value.trim();save();alert('تم الحفظ');render()">حفظ</button></div>
+<div class="hint">تنبيه: الدروس والشرح اللي بيطلع من الذكاء الاصطناعي ممكن يغلط أحياناً، راجع المهم مع مدرس أو مصدر موثوق.</div></details>`;
+const m=$('#msgs');if(m)m.lastElementChild?.scrollIntoView()}
+function bub(m){const t=esc(m.t);return `<div class="m ${m.r==='user'?'u':'a'}">${t}${m.r==='model'?`<div class="row"><button class="btn s" onclick="sayLast(${S.chat.indexOf(m)})">🔊 اسمع الإيطالي</button></div>`:''}</div>`}
+function sayLast(i){const t=S.chat[i].t;const lines=t.split('\n').filter(l=>/[a-zàèéìòù]/i.test(l)&&!/[\u0600-\u06FF]/.test(l));say((lines.length?lines:[t]).join('. '),.85)}
+function micAr(){listen('ar-EG',t=>{$('#q').value=t},m=>alert(m))}
+function micIt(){listen('it-IT',t=>{$('#q').value=t},m=>alert(m))}
+async function send(){const q=$('#q').value.trim();if(!q)return;const g=S.prov==='gemini';if(!(g?S.key:S.gkey)){alert('ضيف المفتاح الأول');return}
+S.chat.push({r:'user',t:q});save();rTutor();const b=$('#sendB');b.disabled=true;b.textContent='…';
+try{let t;const hist=S.chat.slice(-16);
+if(g){const body={systemInstruction:{parts:[{text:SYS(S.level)}]},contents:hist.map(m=>({role:m.r,parts:[{text:m.t}]}))};
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});
+const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});t=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'(مفيش رد)'}
+else{const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.gkey},body:JSON.stringify({model:S.gmodel,messages:[{role:'system',content:SYS(S.level)},...hist.map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}))]})});
+const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});t=j.choices?.[0]?.message?.content||'(مفيش رد)'}
+S.chat.push({r:'model',t});add(2);save()}
+catch(e){const quota=e.code===429?'\nالحصة المجانية خلصت. جرّب بعد شوية، أو بدّل للمزوّد الاحتياطي من الإعدادات.':'';S.chat.push({r:'model',t:'⚠️ حصلت مشكلة: '+e.message+quota});save()}
+rTutor()}
+function rMe(){const done=Object.entries(S.done);app.innerHTML=`<div class="card"><div class="score">${S.xp} ⭐</div><div class="hint">نقاطك. كل اختبار وكل تسجيل وكل محادثة بتزوّدها.</div></div><div class="card"><b>خريطة الطريق</b><div class="chips" style="margin-top:8px">${Object.keys(LV).map(k=>`<span style="${LV[k].units.length?'color:var(--ac)':''}">${k} ${LV[k].units.length?'✔ متاح':'قريباً'}</span>`).join('')}</div></div><div class="card"><b>الوحدات</b>${done.length?done.map(d=>`<div class="item"><span>${allUnits().find(u=>u.id===d[0]).t}</span><b>${d[1]}%</b></div>`).join(''):'<div class="hint">لسه مفيش اختبارات.</div>'}</div>`}
+render();
+</script>
+</body></html>
