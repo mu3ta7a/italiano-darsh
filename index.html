@@ -41,6 +41,15 @@ input,textarea,select{width:100%;background:var(--card2);border:1px solid #2c4a3
 .score{font-size:42px;font-weight:800}.hint{color:var(--mu);font-size:14px;line-height:1.7}
 .w{display:inline-block;direction:ltr;margin:2px 4px;padding:2px 8px;border-radius:8px;font-size:20px}.w.g{background:#1d4a34}.w.b{background:#4a1f1f}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:var(--card2);padding:4px 10px;border-radius:99px;font-size:13px;color:var(--mu)}
+
+.orbw{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#10281c,#060d09);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.orbw.on{display:flex}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9ad8ff,#2f7bff 55%,#1630a8);box-shadow:0 0 60px #2f7bff88;transition:transform .2s}
+.orb.listen{animation:pu 1.2s infinite}.orb.think{animation:sp 1s linear infinite;filter:hue-rotate(60deg)}.orb.speak{animation:pu .6s infinite;background:radial-gradient(circle at 35% 30%,#b6ffd9,#2fd28a 55%,#0f6b45);box-shadow:0 0 70px #2fd28a99}
+@keyframes pu{50%{transform:scale(1.18)}}@keyframes sp{to{transform:rotate(360deg) scale(1.05)}}
+.chipsq{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.chipsq button{flex:0 0 auto;background:var(--card);color:var(--tx);border:1px solid #2c4a39;border-radius:99px;padding:9px 14px;font-size:14px;cursor:pointer}
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 190px);min-height:380px}.chat .msgs{flex:1;overflow-y:auto}
+.bar2{display:flex;gap:8px;align-items:flex-end;padding-top:8px}.bar2 textarea{flex:1}.mic{width:48px;height:48px;border-radius:50%;border:0;background:var(--ac);font-size:22px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -164,7 +173,61 @@ A2:{name:'A2',units:[
 ['L\'anno prossimo andrò in Italia','السنة الجاية هسافر إيطاليا','لانّو بروسيمو أندرو'],
 ['Tra due anni parlerò bene','بعد سنتين هتكلم كويس','ترا دووي أنّي بارلرو'],
 ['Cosa farai domani?','هتعمل إيه بكره؟','كوزا فارّاي دومانيي']]}]},
-B1:{name:'B1',units:[]},B2:{name:'B2',units:[]},C1:{name:'C1',units:[]},C2:{name:'C2',units:[]}};
+B1:{name:'B1',units:[
+{id:'b1-1',t:'الماضي المستمر: imperfetto',d:'للعادات والوصف في الماضي (كنت بـ…).',items:[
+['Da bambino giocavo a calcio ogni giorno','وأنا صغير كنت بلعب كورة كل يوم','دا بامبينو جوكافو'],
+['Quando ero piccolo abitavo a Fayoum','لما كنت صغير كنت ساكن في الفيوم','كواندو إيرو بيكولو'],
+['Mentre studiavo, è arrivato un amico','وأنا بذاكر جه صاحبي','منترا ستوديّافو'],
+['Faceva freddo e pioveva','كان الجو برد وكانت بتمطر','فاتشيفا فريدّو'],
+['Di solito mi alzavo alle sei','عادةً كنت بصحى الساعة ستة','دي سوليتو مي ألتساڤو']]},
+{id:'b1-2',t:'الشرط والرأي',d:'se + المضارع، وأفعال الرأي.',items:[
+['Se studio tanto, passo l\'esame','لو ذاكرت كتير هنجح في الامتحان','سي ستوديو تانتو'],
+['Penso che sia difficile','أعتقد إنه صعب (congiuntivo)','بينسو كي سيا ديفيتشيلي'],
+['Secondo me hai ragione','في رأيي إنت معاك حق','سيكوندو مي آي راجوني'],
+['Credo che lui sia stanco','أظن إنه تعبان','كريدو كي لوي سيا ستانكو'],
+['Sono d\'accordo con te','أنا موافقك','سونو داكّوردو كون تي']]},
+{id:'b1-3',t:'الضمائر المتصلة',d:'lo, la, li, le, gli, ci, ne.',items:[
+['Lo vedo ogni giorno','بشوفه كل يوم','لو فيدو'],
+['Le ho telefonato ieri','كلمتها إمبارح','لي أو تيليفونّاتو'],
+['Ne voglio due','عايز منه اتنين','ني فولّيو دووي'],
+['Ci vado domani','هروح هناك بكره','تشي فادو'],
+['Dammelo, per favore','إديهولي من فضلك','داممِلو']]}]},
+B2:{name:'B2',units:[
+{id:'b2-1',t:'التعبير عن الرأي والمناقشة',d:'عبارات للنقاش.',items:[
+['A mio avviso, la questione è più complessa','في رأيي المسألة أعقد','أ ميو أڤّيزو'],
+['Da un lato è utile, dall\'altro è rischioso','من ناحية مفيد، ومن ناحية خطر','دا أون لاتو'],
+['Nonostante le difficoltà, non mi arrendo','رغم الصعوبات مش هستسلم','نونوستانتي'],
+['Mi sembra che tu abbia frainteso','باين إنك فهمت غلط','مي سيمبرا كي تو أبّيا'],
+['Per quanto riguarda lo studio…','بخصوص الدراسة…','بير كوانتو ريجواردا']]},
+{id:'b2-2',t:'الجمل الشرطية الصعبة',d:'periodo ipotetico (لو… كان…).',items:[
+['Se avessi più tempo, studierei di più','لو كان عندي وقت أكتر كنت ذاكرت أكتر','سي أڤيسي'],
+['Se fossi in te, accetterei','لو كنت مكانك كنت وافقت','سي فوسّي إن تي'],
+['Se avessi saputo, sarei venuto','لو كنت عرفت كنت جيت','سي أڤيسي سابوتو'],
+['Magari fosse vero!','يا ريت يكون حقيقي!','ماجاري فوسّي ڤيرو']]}]},
+C1:{name:'C1',units:[
+{id:'c1-1',t:'تعبيرات واصطلاحات',d:'كلام الإيطاليين الحقيقي.',items:[
+['In bocca al lupo!','بالتوفيق! (ترد: Crepi!)','إن بوكا آل لوبو'],
+['Non vedo l\'ora di partire','مش قادر استنى السفر','نون ڤيدو لورا'],
+['Ho perso il filo del discorso','ضاع مني خيط الكلام','أو بيرسو إيل فيلو'],
+['Mi hai tolto le parole di bocca','خدت الكلام من بقي','مي آي تولتو'],
+['Costare un occhio della testa','غالي أوي (يكلف عين الراس)','كوستاري']]},
+{id:'c1-2',t:'لغة رسمية وكتابة',d:'للجامعة والشغل.',items:[
+['Le scrivo in merito alla sua richiesta','بكتبلك بخصوص طلبك','ليه سكريڤو إن ميريتو'],
+['Con la presente desidero comunicarLe','بهذا الخطاب أود إعلامك','كون لا بريزنتي'],
+['Resto a disposizione per chiarimenti','تحت أمرك لأي توضيح','ريستو أ ديسبوزيتسيوني'],
+['Distinti saluti','مع خالص التحية','ديستينتي ساليوتي']]}]},
+C2:{name:'C2',units:[
+{id:'c2-1',t:'الدقة والفروق الدقيقة',d:'كلمات متقاربة ومعناها مختلف.',items:[
+['Sapere vs conoscere','sapere = معلومة/مهارة، conoscere = تعرف شخص/مكان','سابيري / كونوشيري'],
+['Mi ci vuole un\'ora','بياخد مني ساعة','مي تشي فووليه'],
+['Ci tengo molto','بيفرق معايا أوي','تشي تينجو'],
+['Fare buon viso a cattivo gioco','تتحمل الموقف وتبتسم','فاري بوون ڤيزو'],
+['Piove sul bagnato','المصايب لا تأتي فرادى','بيوفي سول بانياتو']]},
+{id:'c2-2',t:'أسلوب الأدب والصحافة',d:'تعبيرات أدبية شائعة.',items:[
+['Non c\'è due senza tre','التالتة تابتة','نون تشي دووي سينتسا تريه'],
+['Chi la dura la vince','اللي يصبر يكسب','كي لا دورا'],
+['A caval donato non si guarda in bocca','الهدية ما تتعيبش','أ كاڤال دوناتو']]}]}
+};
 // ---------- speech ----------
 let itVoice=null;
 function loadVoices(){const v=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith('it'));itVoice=v.find(x=>/premium|enhanced|google/i.test(x.name))||v[0]||null}
@@ -210,36 +273,53 @@ listen('it-IT',t=>{const r=cmp(SH[0],t);add(Math.round(r.score/10));sc.innerHTML
 // tutor
 const SYS=lvl=>`You are "Prof. Darsh", a warm, patient private Italian teacher for an Egyptian Arabic speaker (student: Mostafa, a dentistry student, learning Italian from zero toward C2). The student's current level: ${lvl}.
 Rules: Understand the student's Egyptian Arabic and Italian (and mixed). Explain in simple Egyptian Arabic (عامية مصرية), and give all Italian examples in Italian with Arabic-letter pronunciation hints in brackets when level is A0-A1. At A2+ use more Italian and less Arabic. Correct mistakes gently: show the wrong sentence, the corrected one, and a one-line reason. Keep replies short (max ~8 lines), end with one small practice question or exercise. Use the word "Italian" text only as Italian sentences, wrap each Italian sentence on its own line. Never invent grammar rules; if unsure say so. Offer shadowing sentences when asked. Be encouraging, never condescending.`;
+const CH=['علّمني أول حاجة بالإيطالي','صحّح جملتي: Io sono andato a scuola ieri','إزاي أقول "عايز أحجز ترابيزة"؟','اشرحلي الفرق بين essere و avere','اتكلم معايا إيطالي بسيط وصحّحلي'];
 function rTutor(){const ok=S.prov==='gemini'?S.key:S.gkey;
-app.innerHTML=(ok?'':`<div class="card"><b>فعّل المدرس الذكي (مجاني 100%، من غير كارت)</b>
+if(!ok){app.innerHTML=setup()+settings();return}
+app.innerHTML=`<div class="chat"><div class="chipsq">${CH.map((c,i)=>`<button onclick="$('#q').value=CH[${i}];send()">${c}</button>`).join('')}</div>
+<div class="msgs" id="msgs">${S.chat.length?'':'<div class="m a">أهلاً يا مصطفى! 👋 أنا مدرسك الخاص للإيطالي. بشرح بالمصري، وبصحّحلك غلطاتك بهدوء. اكتب، أو دوس على المايك واتكلم، أو افتح <b>محادثة صوتية</b>.</div>'}${S.chat.map(m=>bub(m)).join('')}</div>
+<div class="bar2"><button class="mic" onclick="voiceStart()" title="محادثة صوتية">🎙️</button><textarea id="q" rows="1" placeholder="Scrivi al professore…"></textarea><button class="btn" id="sendB" onclick="send()">إرسال</button></div></div>`+settings();
+const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;$('#q')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}})}
+function setup(){return `<div class="card"><b>فعّل المدرس الذكي (مجاني 100%، من غير كارت)</b>
 <div class="hint"><b>الطريقة الأساسية: Gemini</b><br>1) افتح <a style="color:var(--ac)" href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> وسجّل بحساب جوجل بتاعك.<br>2) دوس <b>Create API key</b> واختار أي مشروع.<br>3) انسخ المفتاح (بيبدأ بـ AIza) والصقه تحت واضغط حفظ.<br>المفتاح بيتحفظ على موبايلك بس ومش بيتبعت لأي حد غير جوجل.</div>
 <input id="k" placeholder="AIza…" style="direction:ltr;margin-top:8px"><div class="row"><button class="btn" onclick="S.key=$('#k').value.trim();S.prov='gemini';save();render()">حفظ</button></div>
-<div class="hint" style="margin-top:10px">لو الحصة المجانية خلصت النهارده: افتح الإعدادات تحت وضيف مفتاح <b>Groq</b> (console.groq.com/keys، مجاني من غير كارت) وغيّر المزوّد.</div></div>`)+
-`<div class="card"><div class="msgs" id="msgs">${S.chat.length?'':'<div class="m a">أهلاً يا مصطفى! أنا مدرسك الخاص. اسألني بالمصري أو بالإيطالي، أو اكتب «علّمني» وهبدأ معاك.</div>'}${S.chat.map(m=>bub(m)).join('')}</div>
-<div class="row" style="margin-top:12px"><textarea id="q" rows="2" placeholder="اكتب بالمصري أو الإيطالي…"></textarea></div>
-<div class="row"><button class="btn" id="sendB" onclick="send()">إرسال</button><button class="btn s" onclick="micAr()">🎤 مصري</button><button class="btn s" onclick="micIt()">🎤 Italiano</button><button class="btn s" onclick="S.chat=[];save();render()">مسح</button></div></div>
-<details class="card"><summary>إعدادات المدرس والمزوّد الاحتياطي</summary>
+<div class="hint" style="margin-top:10px">لو الحصة المجانية خلصت النهارده: افتح الإعدادات تحت وضيف مفتاح <b>Groq</b> (console.groq.com/keys، مجاني من غير كارت) وغيّر المزوّد.</div></div>`}
+function settings(){return `<details class="card"><summary>إعدادات المدرس والمزوّد الاحتياطي</summary>
 <div class="hint">المزوّد الحالي</div><select id="pv" onchange="S.prov=this.value;save();render()"><option value="gemini" ${S.prov==='gemini'?'selected':''}>Gemini (أساسي)</option><option value="groq" ${S.prov==='groq'?'selected':''}>Groq (احتياطي)</option></select>
 <div class="hint">مفتاح Gemini</div><input id="k2" type="password" value="${esc(S.key)}" style="direction:ltr"><div class="hint">موديل Gemini</div><input id="mo" value="${esc(S.model)}" style="direction:ltr">
 <div class="hint">مفتاح Groq</div><input id="g2" type="password" value="${esc(S.gkey)}" style="direction:ltr"><div class="hint">موديل Groq</div><input id="gm" value="${esc(S.gmodel)}" style="direction:ltr">
-<div class="row"><button class="btn" onclick="S.key=$('#k2').value.trim();S.model=$('#mo').value.trim();S.gkey=$('#g2').value.trim();S.gmodel=$('#gm').value.trim();save();alert('تم الحفظ');render()">حفظ</button></div>
-<div class="hint">تنبيه: الدروس والشرح اللي بيطلع من الذكاء الاصطناعي ممكن يغلط أحياناً، راجع المهم مع مدرس أو مصدر موثوق.</div></details>`;
-const m=$('#msgs');if(m)m.lastElementChild?.scrollIntoView()}
+<div class="row"><button class="btn" onclick="S.key=$('#k2').value.trim();S.model=$('#mo').value.trim();S.gkey=$('#g2').value.trim();S.gmodel=$('#gm').value.trim();save();alert('تم الحفظ');render()">حفظ</button><button class="btn s" onclick="S.chat=[];save();render()">مسح المحادثة</button></div>
+<div class="hint">تنبيه: الدروس والشرح اللي بيطلع من الذكاء الاصطناعي ممكن يغلط أحياناً، راجع المهم مع مدرس أو مصدر موثوق.</div></details>`}
 function bub(m){const t=esc(m.t);return `<div class="m ${m.r==='user'?'u':'a'}">${t}${m.r==='model'?`<div class="row"><button class="btn s" onclick="sayLast(${S.chat.indexOf(m)})">🔊 اسمع الإيطالي</button></div>`:''}</div>`}
 function sayLast(i){const t=S.chat[i].t;const lines=t.split('\n').filter(l=>/[a-zàèéìòù]/i.test(l)&&!/[\u0600-\u06FF]/.test(l));say((lines.length?lines:[t]).join('. '),.85)}
 function micAr(){listen('ar-EG',t=>{$('#q').value=t},m=>alert(m))}
 function micIt(){listen('it-IT',t=>{$('#q').value=t},m=>alert(m))}
-async function send(){const q=$('#q').value.trim();if(!q)return;const g=S.prov==='gemini';if(!(g?S.key:S.gkey)){alert('ضيف المفتاح الأول');return}
-S.chat.push({r:'user',t:q});save();rTutor();const b=$('#sendB');b.disabled=true;b.textContent='…';
-try{let t;const hist=S.chat.slice(-16);
+async function ask(){const g=S.prov==='gemini';const hist=S.chat.slice(-16);
 if(g){const body={systemInstruction:{parts:[{text:SYS(S.level)}]},contents:hist.map(m=>({role:m.r,parts:[{text:m.t}]}))};
 const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});
-const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});t=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'(مفيش رد)'}
-else{const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.gkey},body:JSON.stringify({model:S.gmodel,messages:[{role:'system',content:SYS(S.level)},...hist.map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}))]})});
-const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});t=j.choices?.[0]?.message?.content||'(مفيش رد)'}
-S.chat.push({r:'model',t});add(2);save()}
-catch(e){const quota=e.code===429?'\nالحصة المجانية خلصت. جرّب بعد شوية، أو بدّل للمزوّد الاحتياطي من الإعدادات.':'';S.chat.push({r:'model',t:'⚠️ حصلت مشكلة: '+e.message+quota});save()}
-rTutor()}
+const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});return j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'(مفيش رد)'}
+const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.gkey},body:JSON.stringify({model:S.gmodel,messages:[{role:'system',content:SYS(S.level)},...hist.map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}))]})});
+const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});return j.choices?.[0]?.message?.content||'(مفيش رد)'}
+async function turn(q){S.chat.push({r:'user',t:q});save();try{const t=await ask();S.chat.push({r:'model',t});add(2);save();return t}
+catch(e){const t='⚠️ حصلت مشكلة: '+e.message+(e.code===429?'\nالحصة المجانية خلصت. جرّب بعد شوية، أو بدّل للمزوّد الاحتياطي من الإعدادات.':'');S.chat.push({r:'model',t});save();return null}}
+async function send(){const q=$('#q').value.trim();if(!q)return;const g=S.prov==='gemini';if(!(g?S.key:S.gkey)){alert('ضيف المفتاح الأول');return}
+$('#q').value='';const p=turn(q);rTutor();$('#sendB').disabled=true;await p;rTutor()}
+// voice conversation mode
+let VM=false,VR=null;
+function segs(t){t=t.replace(/[*_#`>]/g,'');return t.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>({t:s,l:/[\u0600-\u06FF]/.test(s)?'ar-EG':'it-IT'}))}
+function speakSegs(t){return new Promise(res=>{const q=segs(t);let i=0;const nx=()=>{if(!VM||i>=q.length)return res();const u=new SpeechSynthesisUtterance(q[i++].t);const l=q[i-1].l;u.lang=l;if(l==='it-IT'&&itVoice)u.voice=itVoice;u.rate=.92;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)};speechSynthesis.cancel();nx()})}
+function setOrb(c,t){const o=$('#orb');if(o){o.className='orb '+c;$('#ost').textContent=t}}
+function voiceStart(){const g=S.prov==='gemini';if(!(g?S.key:S.gkey)){alert('ضيف المفتاح الأول');return}if(!SR){alert('المتصفح ده مش بيدعم التعرف على الصوت. استخدم Chrome على أندرويد أو Safari على آيفون.');return}
+let w=$('#ow');if(!w){w=document.createElement('div');w.id='ow';w.className='orbw';document.body.appendChild(w)}
+w.innerHTML=`<div id="orb" class="orb"></div><div id="ost" style="font-size:20px">…</div><div class="hint" id="oq" style="min-height:44px;direction:ltr"></div><div class="row" style="justify-content:center"><select id="vl" style="width:auto"><option value="it-IT">أتكلم إيطالي</option><option value="ar-EG">أتكلم مصري</option></select><button class="btn r" onclick="voiceStop()">إنهاء ✕</button></div>`;
+w.classList.add('on');VM=true;vLoop()}
+function voiceStop(){VM=false;try{VR&&VR.abort()}catch(e){}speechSynthesis.cancel();$('#ow')?.classList.remove('on');render()}
+function vLoop(){if(!VM)return;setOrb('listen','بسمعك… اتكلم');let got=false;const lang=$('#vl')?.value||'it-IT';
+VR=new SR();VR.lang=lang;VR.interimResults=false;
+VR.onresult=async e=>{got=true;const q=e.results[0][0].transcript;$('#oq').textContent=q;setOrb('think','بفكر…');const t=await turn(q);if(!VM)return;if(!t){setOrb('think','فيه مشكلة، شوف الشات');setTimeout(voiceStop,2500);return}$('#oq').textContent=t.slice(0,160);setOrb('speak','بتكلم…');await speakSegs(t);vLoop()};
+VR.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){alert('اسمح للمايك من إعدادات المتصفح');voiceStop()}};
+VR.onend=()=>{if(VM&&!got)setTimeout(vLoop,400)};
+try{VR.start()}catch(e){setTimeout(vLoop,600)}}
 function rMe(){const done=Object.entries(S.done);app.innerHTML=`<div class="card"><div class="score">${S.xp} ⭐</div><div class="hint">نقاطك. كل اختبار وكل تسجيل وكل محادثة بتزوّدها.</div></div><div class="card"><b>خريطة الطريق</b><div class="chips" style="margin-top:8px">${Object.keys(LV).map(k=>`<span style="${LV[k].units.length?'color:var(--ac)':''}">${k} ${LV[k].units.length?'✔ متاح':'قريباً'}</span>`).join('')}</div></div><div class="card"><b>الوحدات</b>${done.length?done.map(d=>`<div class="item"><span>${allUnits().find(u=>u.id===d[0]).t}</span><b>${d[1]}%</b></div>`).join(''):'<div class="hint">لسه مفيش اختبارات.</div>'}</div>`}
 render();
 </script>
