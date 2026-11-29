@@ -311,15 +311,25 @@ function speakSegs(t){return new Promise(res=>{const q=segs(t);let i=0;const nx=
 function setOrb(c,t){const o=$('#orb');if(o){o.className='orb '+c;$('#ost').textContent=t}}
 function voiceStart(){if(!SR){alert('المتصفح ده مش بيدعم التعرف على الصوت. استخدم Chrome على أندرويد أو Safari على آيفون.');return}
 let w=$('#ow');if(!w){w=document.createElement('div');w.id='ow';w.className='orbw';document.body.appendChild(w)}
-w.innerHTML=`<div id="orb" class="orb"></div><div id="ost" style="font-size:20px">…</div><div class="hint" id="oq" style="min-height:44px;direction:ltr"></div><div class="row" style="justify-content:center"><select id="vl" style="width:auto"><option value="it-IT">أتكلم إيطالي</option><option value="ar-EG">أتكلم مصري</option></select><button class="btn r" onclick="voiceStop()">إنهاء ✕</button></div>`;
-w.classList.add('on');VM=true;vLoop()}
+w.innerHTML=`<div id="orb" class="orb" onclick="vLoop()"></div><div id="ost" style="font-size:20px">…</div><div class="hint" id="oq" style="min-height:44px;direction:ltr"></div><div class="row" style="justify-content:center;width:100%"><input id="vt" placeholder="أو اكتب هنا" style="flex:1;max-width:260px" onkeydown="if(event.key===\'Enter\')vSend()"><button class="btn" onclick="vSend()">ابعت</button></div><div class="row" style="justify-content:center"><select id="vl" style="width:auto"><option value="it-IT">أتكلم إيطالي</option><option value="ar-EG">أتكلم مصري</option></select><button class="btn r" onclick="voiceStop()">إنهاء ✕</button></div>`;
+w.classList.add('on');VM=true;vBusy=false;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}vLoop()}
 function voiceStop(){VM=false;try{VR&&VR.abort()}catch(e){}speechSynthesis.cancel();$('#ow')?.classList.remove('on');render()}
-function vLoop(){if(!VM)return;setOrb('listen','بسمعك… اتكلم');let got=false;const lang=$('#vl')?.value||'it-IT';
-VR=new SR();VR.lang=lang;VR.interimResults=false;
-VR.onresult=async e=>{got=true;const q=e.results[0][0].transcript;$('#oq').textContent=q;setOrb('think','بفكر…');const t=await turn(q);if(!VM)return;if(!t){setOrb('think','فيه مشكلة، شوف الشات');setTimeout(voiceStop,2500);return}$('#oq').textContent=t.slice(0,160);setOrb('speak','بتكلم…');await speakSegs(t);vLoop()};
-VR.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){alert('اسمح للمايك من إعدادات المتصفح');voiceStop()}};
-VR.onend=()=>{if(VM&&!got)setTimeout(vLoop,400)};
-try{VR.start()}catch(e){setTimeout(vLoop,600)}}
+let vBusy=false,vTimer=null,vTxt='';
+async function vHandle(q){if(vBusy||!VM)return;vBusy=true;clearTimeout(vTimer);try{VR&&VR.abort()}catch(e){}
+$('#oq').textContent=q;setOrb('think','بفكر…');const t=await turn(q);vBusy=false;if(!VM)return;
+if(!t){setOrb('think','فيه مشكلة، شوف الشات');setTimeout(voiceStop,2500);return}
+$('#oq').textContent=t.slice(0,160);setOrb('speak','بتكلم…');await speakSegs(t);if(VM)setTimeout(vLoop,500)}
+function vSend(){const i=$('#vt');const q=i&&i.value.trim();if(q){i.value='';vHandle(q)}}
+function vLoop(){if(!VM||vBusy)return;vTxt='';setOrb('listen','بسمعك… اتكلم (أو دوس على الدايرة)');const lang=$('#vl')?.value||'it-IT';
+try{VR&&VR.abort()}catch(e){}
+VR=new SR();VR.lang=lang;VR.interimResults=true;VR.continuous=false;VR.maxAlternatives=1;
+const fin=()=>{const q=vTxt.trim();if(q)vHandle(q)};
+VR.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;vTxt=t;$('#oq').textContent=t;clearTimeout(vTimer);
+if(e.results[e.results.length-1].isFinal)fin();else vTimer=setTimeout(fin,1600)};
+VR.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){alert('اسمح للمايك والتعرف على الصوت: إعدادات الآيفون > Safari > الميكروفون، وإعدادات > عام > لوحة المفاتيح > فعّل الإملاء');voiceStop();return}
+if(e.error!=='no-speech'&&e.error!=='aborted')setOrb('listen','مش سامع كويس ('+e.error+')، اكتب تحت أو دوس على الدايرة')};
+VR.onend=()=>{clearTimeout(vTimer);if(vTxt.trim()&&!vBusy){fin();return}if(VM&&!vBusy)vTimer=setTimeout(vLoop,900)};
+try{VR.start()}catch(e){setOrb('listen','دوس على الدايرة عشان أسمعك')}}
 function rMe(){const done=Object.entries(S.done);app.innerHTML=`<div class="card"><div class="score">${S.xp} ⭐</div><div class="hint">نقاطك. كل اختبار وكل تسجيل وكل محادثة بتزوّدها.</div></div><div class="card"><b>خريطة الطريق</b><div class="chips" style="margin-top:8px">${Object.keys(LV).map(k=>`<span style="${LV[k].units.length?'color:var(--ac)':''}">${k} ${LV[k].units.length?'✔ متاح':'قريباً'}</span>`).join('')}</div></div><div class="card"><b>الوحدات</b>${done.length?done.map(d=>`<div class="item"><span>${allUnits().find(u=>u.id===d[0]).t}</span><b>${d[1]}%</b></div>`).join(''):'<div class="hint">لسه مفيش اختبارات.</div>'}</div>`}
 render();
 </script>
