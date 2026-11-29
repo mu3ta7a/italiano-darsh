@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f1a14">
 <title>إيطالي مع درش</title>
 <style>
@@ -233,7 +233,20 @@ C2:{name:'C2',units:[
 let itVoice=null;
 function loadVoices(){const v=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith('it'));itVoice=v.find(x=>/premium|enhanced|google/i.test(x.name))||v[0]||null}
 if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function say(t,rate=.9,lang='it-IT'){if(!('speechSynthesis'in window))return alert('المتصفح مش بيدعم الصوت');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;if(lang==='it-IT'&&itVoice)u.voice=itVoice;u.rate=rate;speechSynthesis.speak(u)}
+const SIL="data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";let AU=null,unl=false;
+function unlockAudio(){if(unl)return;unl=true;try{AU=new Audio(SIL);AU.setAttribute('playsinline','');AU.play().catch(()=>{})}catch(e){}try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+['touchend','click','pointerdown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+function pickVoice(l){const p=l.slice(0,2).toLowerCase();const v=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().replace('_','-').startsWith(p));return v.find(x=>x.lang.toLowerCase().replace('_','-')===l.toLowerCase()&&/premium|enhanced|google/i.test(x.name))||v.find(x=>x.lang.toLowerCase().replace('_','-')===l.toLowerCase())||v[0]||null}
+function toast(m){let d=$('#tst');if(!d){d=document.createElement('div');d.id='tst';d.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:99;background:#7a2b2b;color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;text-align:center';document.body.appendChild(d)}d.textContent=m;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',6000)}
+function spk(text,lang,rate){return new Promise(res=>{if(!('speechSynthesis'in window)){toast('المتصفح مش بيدعم الصوت');return res()}
+let started=false,done=false;const fin=()=>{if(!done){done=true;clearTimeout(w1);clearTimeout(w2);res()}};
+const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=pickVoice(lang);if(v){u.voice=v;u.lang=v.lang}u.rate=rate||.9;u.volume=1;
+u.onstart=()=>{started=true};u.onend=fin;u.onerror=fin;
+const w1=setTimeout(()=>{if(!started){try{speechSynthesis.resume()}catch(e){}}},800);
+const w2=setTimeout(()=>{if(!started){toast('مفيش صوت: تأكد إن زرار الصامت (الجنب) مقفول وصوت الآيفون مرفوع، ولو لسه، نزّل صوت إيطالي من الإعدادات > إمكانية الوصول > المحتوى المنطوق > الأصوات');}fin()},4000);
+try{speechSynthesis.cancel()}catch(e){}
+setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){fin()}},80)})}
+function say(t,rate=.9,lang='it-IT'){unlockAudio();return spk(t,lang,rate)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen(lang,cb,err){if(!SR){err&&err('المتصفح ده مش بيدعم التعرف على الصوت. جرّب Chrome على أندرويد أو Safari.');return}
 const r=new SR();r.lang=lang;r.interimResults=false;r.maxAlternatives=1;r.onresult=e=>cb(e.results[0][0].transcript);r.onerror=e=>err&&err('مشكلة في المايك: '+e.error);r.start();return r}
@@ -307,7 +320,7 @@ async function send(){const q=$('#q').value.trim();if(!q)return;$('#q').value=''
 // voice conversation mode
 let VM=false,VR=null;
 function segs(t){t=t.replace(/[*_#`>]/g,'');return t.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>({t:s,l:/[\u0600-\u06FF]/.test(s)?'ar-EG':'it-IT'}))}
-function speakSegs(t){return new Promise(res=>{const q=segs(t);let i=0;const nx=()=>{if(!VM||i>=q.length)return res();const u=new SpeechSynthesisUtterance(q[i++].t);const l=q[i-1].l;u.lang=l;if(l==='it-IT'&&itVoice)u.voice=itVoice;u.rate=.92;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)};speechSynthesis.cancel();nx()})}
+async function speakSegs(t){const q=segs(t);for(const x of q){if(!VM)break;await spk(x.t,x.l,.92)}}
 function setOrb(c,t){const o=$('#orb');if(o){o.className='orb '+c;$('#ost').textContent=t}}
 function voiceStart(){if(!SR){alert('المتصفح ده مش بيدعم التعرف على الصوت. استخدم Chrome على أندرويد أو Safari على آيفون.');return}
 let w=$('#ow');if(!w){w=document.createElement('div');w.id='ow';w.className='orbw';document.body.appendChild(w)}
