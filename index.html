@@ -60,6 +60,7 @@ input,textarea,select{width:100%;background:var(--card2);border:1px solid #2c4a3
 // ---------- store ----------
 const S=JSON.parse(localStorage.getItem('it_s')||'{}');
 S.xp??=0;S.done??={};S.key??='';S.model??='gemini-2.5-flash';S.prov??='gemini';S.gkey??='';S.gmodel??='llama-3.3-70b-versatile';S.chat??=[];S.level??='A0';
+const WK='https://darsh-tutor.mostafagomaa457.workers.dev';const PV=()=>(S.prov==='gemini'&&S.key)||(S.prov==='groq'&&S.gkey)?S.prov:'cf';
 const save=()=>localStorage.setItem('it_s',JSON.stringify(S));
 // ---------- content (A0 starter; each item: it, ar (مصري), ph) ----------
 const LV={
@@ -274,8 +275,7 @@ listen('it-IT',t=>{const r=cmp(SH[0],t);add(Math.round(r.score/10));sc.innerHTML
 const SYS=lvl=>`You are "Prof. Darsh", a warm, patient private Italian teacher for an Egyptian Arabic speaker (student: Mostafa, a dentistry student, learning Italian from zero toward C2). The student's current level: ${lvl}.
 Rules: Understand the student's Egyptian Arabic and Italian (and mixed). Explain in simple Egyptian Arabic (عامية مصرية), and give all Italian examples in Italian with Arabic-letter pronunciation hints in brackets when level is A0-A1. At A2+ use more Italian and less Arabic. Correct mistakes gently: show the wrong sentence, the corrected one, and a one-line reason. Keep replies short (max ~8 lines), end with one small practice question or exercise. Use the word "Italian" text only as Italian sentences, wrap each Italian sentence on its own line. Never invent grammar rules; if unsure say so. Offer shadowing sentences when asked. Be encouraging, never condescending.`;
 const CH=['علّمني أول حاجة بالإيطالي','صحّح جملتي: Io sono andato a scuola ieri','إزاي أقول "عايز أحجز ترابيزة"؟','اشرحلي الفرق بين essere و avere','اتكلم معايا إيطالي بسيط وصحّحلي'];
-function rTutor(){const ok=S.prov==='gemini'?S.key:S.gkey;
-if(!ok){app.innerHTML=setup()+settings();return}
+function rTutor(){
 app.innerHTML=`<div class="chat"><div class="chipsq">${CH.map((c,i)=>`<button onclick="$('#q').value=CH[${i}];send()">${c}</button>`).join('')}</div>
 <div class="msgs" id="msgs">${S.chat.length?'':'<div class="m a">أهلاً يا مصطفى! 👋 أنا مدرسك الخاص للإيطالي. بشرح بالمصري، وبصحّحلك غلطاتك بهدوء. اكتب، أو دوس على المايك واتكلم، أو افتح <b>محادثة صوتية</b>.</div>'}${S.chat.map(m=>bub(m)).join('')}</div>
 <div class="bar2"><button class="mic" onclick="voiceStart()" title="محادثة صوتية">🎙️</button><textarea id="q" rows="1" placeholder="Scrivi al professore…"></textarea><button class="btn" id="sendB" onclick="send()">إرسال</button></div></div>`+settings();
@@ -284,8 +284,8 @@ function setup(){return `<div class="card"><b>فعّل المدرس الذكي (
 <div class="hint"><b>الطريقة الأساسية: Gemini</b><br>1) افتح <a style="color:var(--ac)" href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> وسجّل بحساب جوجل بتاعك.<br>2) دوس <b>Create API key</b> واختار أي مشروع.<br>3) انسخ المفتاح (بيبدأ بـ AIza) والصقه تحت واضغط حفظ.<br>المفتاح بيتحفظ على موبايلك بس ومش بيتبعت لأي حد غير جوجل.</div>
 <input id="k" placeholder="AIza…" style="direction:ltr;margin-top:8px"><div class="row"><button class="btn" onclick="S.key=$('#k').value.trim();S.prov='gemini';save();render()">حفظ</button></div>
 <div class="hint" style="margin-top:10px">لو الحصة المجانية خلصت النهارده: افتح الإعدادات تحت وضيف مفتاح <b>Groq</b> (console.groq.com/keys، مجاني من غير كارت) وغيّر المزوّد.</div></div>`}
-function settings(){return `<details class="card"><summary>إعدادات المدرس والمزوّد الاحتياطي</summary>
-<div class="hint">المزوّد الحالي</div><select id="pv" onchange="S.prov=this.value;save();render()"><option value="gemini" ${S.prov==='gemini'?'selected':''}>Gemini (أساسي)</option><option value="groq" ${S.prov==='groq'?'selected':''}>Groq (احتياطي)</option></select>
+function settings(){return `<details class="card"><summary>إعدادات متقدمة (اختياري: مفتاحك الخاص)</summary>
+<div class="hint">المزوّد الحالي</div><select id="pv" onchange="S.prov=this.value;save();render()"><option value="cf" ${PV()==='cf'?'selected':''}>مجاني جاهز (افتراضي، من غير مفتاح)</option><option value="gemini" ${S.prov==='gemini'?'selected':''}>Gemini (أساسي)</option><option value="groq" ${S.prov==='groq'?'selected':''}>Groq (احتياطي)</option></select>
 <div class="hint">مفتاح Gemini</div><input id="k2" type="password" value="${esc(S.key)}" style="direction:ltr"><div class="hint">موديل Gemini</div><input id="mo" value="${esc(S.model)}" style="direction:ltr">
 <div class="hint">مفتاح Groq</div><input id="g2" type="password" value="${esc(S.gkey)}" style="direction:ltr"><div class="hint">موديل Groq</div><input id="gm" value="${esc(S.gmodel)}" style="direction:ltr">
 <div class="row"><button class="btn" onclick="S.key=$('#k2').value.trim();S.model=$('#mo').value.trim();S.gkey=$('#g2').value.trim();S.gmodel=$('#gm').value.trim();save();alert('تم الحفظ');render()">حفظ</button><button class="btn s" onclick="S.chat=[];save();render()">مسح المحادثة</button></div>
@@ -294,7 +294,8 @@ function bub(m){const t=esc(m.t);return `<div class="m ${m.r==='user'?'u':'a'}">
 function sayLast(i){const t=S.chat[i].t;const lines=t.split('\n').filter(l=>/[a-zàèéìòù]/i.test(l)&&!/[\u0600-\u06FF]/.test(l));say((lines.length?lines:[t]).join('. '),.85)}
 function micAr(){listen('ar-EG',t=>{$('#q').value=t},m=>alert(m))}
 function micIt(){listen('it-IT',t=>{$('#q').value=t},m=>alert(m))}
-async function ask(){const g=S.prov==='gemini';const hist=S.chat.slice(-16);
+async function ask(){const P=PV(),g=P==='gemini';const hist=S.chat.slice(-16);
+if(P==='cf'){const r=await fetch(WK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:SYS(S.level)},...hist.map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}))]})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:r.status});return j.reply||'(مفيش رد)'}
 if(g){const body={systemInstruction:{parts:[{text:SYS(S.level)}]},contents:hist.map(m=>({role:m.r,parts:[{text:m.t}]}))};
 const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});
 const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});return j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'(مفيش رد)'}
@@ -302,14 +303,13 @@ const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'P
 const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||r.status),{code:r.status});return j.choices?.[0]?.message?.content||'(مفيش رد)'}
 async function turn(q){S.chat.push({r:'user',t:q});save();try{const t=await ask();S.chat.push({r:'model',t});add(2);save();return t}
 catch(e){const t='⚠️ حصلت مشكلة: '+e.message+(e.code===429?'\nالحصة المجانية خلصت. جرّب بعد شوية، أو بدّل للمزوّد الاحتياطي من الإعدادات.':'');S.chat.push({r:'model',t});save();return null}}
-async function send(){const q=$('#q').value.trim();if(!q)return;const g=S.prov==='gemini';if(!(g?S.key:S.gkey)){alert('ضيف المفتاح الأول');return}
-$('#q').value='';const p=turn(q);rTutor();$('#sendB').disabled=true;await p;rTutor()}
+async function send(){const q=$('#q').value.trim();if(!q)return;$('#q').value='';const p=turn(q);rTutor();$('#sendB').disabled=true;await p;rTutor()}
 // voice conversation mode
 let VM=false,VR=null;
 function segs(t){t=t.replace(/[*_#`>]/g,'');return t.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>({t:s,l:/[\u0600-\u06FF]/.test(s)?'ar-EG':'it-IT'}))}
 function speakSegs(t){return new Promise(res=>{const q=segs(t);let i=0;const nx=()=>{if(!VM||i>=q.length)return res();const u=new SpeechSynthesisUtterance(q[i++].t);const l=q[i-1].l;u.lang=l;if(l==='it-IT'&&itVoice)u.voice=itVoice;u.rate=.92;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)};speechSynthesis.cancel();nx()})}
 function setOrb(c,t){const o=$('#orb');if(o){o.className='orb '+c;$('#ost').textContent=t}}
-function voiceStart(){const g=S.prov==='gemini';if(!(g?S.key:S.gkey)){alert('ضيف المفتاح الأول');return}if(!SR){alert('المتصفح ده مش بيدعم التعرف على الصوت. استخدم Chrome على أندرويد أو Safari على آيفون.');return}
+function voiceStart(){if(!SR){alert('المتصفح ده مش بيدعم التعرف على الصوت. استخدم Chrome على أندرويد أو Safari على آيفون.');return}
 let w=$('#ow');if(!w){w=document.createElement('div');w.id='ow';w.className='orbw';document.body.appendChild(w)}
 w.innerHTML=`<div id="orb" class="orb"></div><div id="ost" style="font-size:20px">…</div><div class="hint" id="oq" style="min-height:44px;direction:ltr"></div><div class="row" style="justify-content:center"><select id="vl" style="width:auto"><option value="it-IT">أتكلم إيطالي</option><option value="ar-EG">أتكلم مصري</option></select><button class="btn r" onclick="voiceStop()">إنهاء ✕</button></div>`;
 w.classList.add('on');VM=true;vLoop()}
